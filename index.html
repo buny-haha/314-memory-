@@ -2215,6 +2215,1378 @@ document
 
 </script>
 
+
+<style>
+
+/* ===== CJJH 314 新增互動功能 ===== */
+
+#extra314 {
+
+  --extra-scale: 1;
+
+  max-width: 1080px;
+
+  margin: 45px auto;
+
+  padding: 20px;
+
+  color: #416d88;
+
+  font-family: 'Noto Sans TC', sans-serif;
+
+}
+
+#extra314 * { box-sizing: border-box; }
+
+#extra314 .extra-section {
+
+  margin: 55px 0;
+
+  scroll-margin-top: 100px;
+
+}
+
+#extra314 .extra-heading {
+
+  margin-bottom: 22px;
+
+}
+
+#extra314 .extra-heading small {
+
+  color: #e5a36f;
+
+  letter-spacing: .15em;
+
+  font-weight: 700;
+
+}
+
+#extra314 .extra-heading h2 {
+
+  margin: 7px 0;
+
+  color: #397da5;
+
+  font-size: 34px;
+
+  font-weight: 800;
+
+}
+
+#extra314 .extra-heading p {
+
+  color: #83a2b5;
+
+  font-family: 'Yomogi', cursive;
+
+  font-size: 17px;
+
+}
+
+#extra314 .extra-card {
+
+  background: #fffef7;
+
+  border: 2px solid white;
+
+  border-radius: 25px;
+
+  padding: 24px;
+
+  box-shadow: 0 8px 25px #76a9c21c;
+
+}
+
+#extra314 button {
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+}
+
+#extra314 .extra-btn {
+
+  border: 0;
+
+  border-radius: 999px;
+
+  background: #69bce9;
+
+  color: white;
+
+  padding: 12px 23px;
+
+  font-weight: 800;
+
+  box-shadow: 0 4px 0 #4197c5;
+
+}
+
+#extra314 .extra-btn:hover {
+
+  filter: brightness(1.04);
+
+  transform: translateY(-1px);
+
+}
+
+#extra314 .extra-btn:disabled {
+
+  opacity: .45;
+
+  cursor: default;
+
+}
+
+/* 字體工具 */
+
+#fontTools314 {
+
+  position: fixed;
+
+  right: 13px;
+
+  bottom: 15px;
+
+  z-index: 999;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 8px 10px;
+
+  background: #fffdf0ed;
+
+  border: 1px solid #f0dfa5;
+
+  border-radius: 30px;
+
+  box-shadow: 0 4px 15px #477d9825;
+
+}
+
+#fontTools314 button {
+
+  width: 31px;
+
+  height: 31px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: #e8f5ff;
+
+  color: #397da5;
+
+  font-weight: 800;
+
+}
+
+#fontTools314 span {
+
+  font-size: 11px;
+
+  color: #7395a8;
+
+}
+
+/* 班級測驗 */
+
+#quiz314 .quiz-progress {
+
+  height: 9px;
+
+  background: #e8f2f7;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  margin: 15px 0 24px;
+
+}
+
+#quiz314 .quiz-progress div {
+
+  height: 100%;
+
+  width: 0;
+
+  background: linear-gradient(90deg,#83c9ed,#ffd17b);
+
+  transition: width .3s;
+
+}
+
+#quiz314 .quiz-meta {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #85a8ba;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+}
+
+#quiz314 .quiz-question {
+
+  color: #416f8d;
+
+  font-size: calc(21px * var(--extra-scale));
+
+  font-weight: 800;
+
+  line-height: 1.7;
+
+  margin: 20px 0;
+
+}
+
+#quiz314 .quiz-answers {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+}
+
+#quiz314 .quiz-answer {
+
+  padding: 15px;
+
+  min-height: 55px;
+
+  border: 2px solid #d9edf7;
+
+  border-radius: 15px;
+
+  background: #f7fcff;
+
+  color: #507b96;
+
+  font-weight: 700;
+
+  text-align: left;
+
+}
+
+#quiz314 .quiz-answer:hover:not(:disabled) {
+
+  border-color: #76bee5;
+
+  background: #eaf7ff;
+
+}
+
+#quiz314 .quiz-answer.correct {
+
+  background: #e4f6e8;
+
+  border-color: #85c99a;
+
+  color: #397c50;
+
+}
+
+#quiz314 .quiz-answer.wrong {
+
+  background: #fff0ef;
+
+  border-color: #efa3a0;
+
+  color: #b65e5e;
+
+}
+
+#quiz314 .quiz-feedback {
+
+  min-height: 28px;
+
+  margin-top: 17px;
+
+  font-weight: 700;
+
+}
+
+#quiz314 .quiz-result {
+
+  text-align: center;
+
+  line-height: 2;
+
+}
+
+#quiz314 .quiz-score {
+
+  font-size: 55px;
+
+  font-weight: 800;
+
+  color: #e5a15e;
+
+}
+
+#quiz314 .quiz-ending {
+
+  margin: 22px 0;
+
+  padding: 22px;
+
+  background: #fff5d8;
+
+  border-radius: 18px;
+
+  color: #71816f;
+
+  font-family: 'Yomogi', cursive;
+
+  font-size: calc(19px * var(--extra-scale));
+
+  line-height: 2;
+
+}
+
+/* 合成西瓜 */
+
+#watermelon314 .fruit-game-layout {
+
+  display: grid;
+
+  grid-template-columns: minmax(0,1fr) 190px;
+
+  gap: 17px;
+
+}
+
+#fruitCanvas314 {
+
+  width: 100%;
+
+  height: 470px;
+
+  display: block;
+
+  border: 3px solid white;
+
+  border-radius: 20px;
+
+  background: linear-gradient(#e8f7ff,#fff8e7);
+
+  touch-action: manipulation;
+
+}
+
+#watermelon314 .fruit-side {
+
+  padding: 18px;
+
+  background: #fff9e9;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+}
+
+#watermelon314 .fruit-score {
+
+  color: #e6a05c;
+
+  font-size: 37px;
+
+  font-weight: 800;
+
+}
+
+#watermelon314 .fruit-next {
+
+  font-size: 48px;
+
+  margin: 15px;
+
+}
+
+#watermelon314 .fruit-help {
+
+  font-size: 13px;
+
+  line-height: 1.9;
+
+  color: #83a0b1;
+
+}
+
+#watermelon314 .fruit-controls {
+
+  display: flex;
+
+  gap: 8px;
+
+  justify-content: center;
+
+  margin-top: 15px;
+
+}
+
+/* 青春籤 */
+
+#fortune314 .fortune-paper {
+
+  min-height: 230px;
+
+  padding: 35px 25px;
+
+  border: 2px dashed #e9cf8b;
+
+  border-radius: 20px;
+
+  background: linear-gradient(135deg,#fff9df,#fffef7);
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+}
+
+#fortune314 .fortune-label {
+
+  color: #dfa15f;
+
+  font-size: 13px;
+
+  letter-spacing: .2em;
+
+}
+
+#fortune314 .fortune-text {
+
+  margin: 22px 0;
+
+  color: #547c91;
+
+  font-family: 'Yomogi', cursive;
+
+  font-size: calc(23px * var(--extra-scale));
+
+  line-height: 1.9;
+
+  font-weight: 700;
+
+}
+
+#fortune314 .fortune-number {
+
+  color: #b5a17d;
+
+  font-size: 12px;
+
+}
+
+@media(max-width:650px) {
+
+  #extra314 { padding: 14px; }
+
+  #extra314 .extra-heading h2 { font-size: 28px; }
+
+  #extra314 .extra-card { padding: 17px; }
+
+  #quiz314 .quiz-answers { grid-template-columns: 1fr; }
+
+  #watermelon314 .fruit-game-layout {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  #fruitCanvas314 { height: 420px; }
+
+  #watermelon314 .fruit-side { padding: 12px; }
+
+  #fontTools314 { right: 8px; bottom: 9px; }
+
+}
+
+</style>
+
+<div id="extra314">
+
+  <!-- 班級測驗 -->
+
+  <section class="extra-section" id="quiz314">
+
+    <div class="extra-heading">
+
+      <small>01 / CLASS KNOWLEDGE</small>
+
+      <h2>314 班級知識測驗</h2>
+
+      <p>你真的記得我們班的那些大小事嗎？</p>
+
+    </div>
+
+    <div class="extra-card">
+
+      <div id="quizStart314">
+
+        <h3>準備好接受考驗了嗎？</h3>
+
+        <p>總共 13 題，每題只有一個正確答案。</p>
+
+        <p>看看你對 314 的回憶有多熟悉！</p>
+
+        <button class="extra-btn" id="quizBegin314">開始挑戰</button>
+
+      </div>
+
+      <div id="quizPlay314" hidden>
+
+        <div class="quiz-meta">
+
+          <span id="quizCount314">第 1 / 13 題</span>
+
+          <span id="quizScore314">答對 0 題</span>
+
+        </div>
+
+        <div class="quiz-progress"><div id="quizBar314"></div></div>
+
+        <div class="quiz-question" id="quizQuestion314"></div>
+
+        <div class="quiz-answers" id="quizAnswers314"></div>
+
+        <div class="quiz-feedback" id="quizFeedback314"></div>
+
+        <button class="extra-btn" id="quizNext314" hidden>下一題</button>
+
+      </div>
+
+      <div id="quizResult314" hidden class="quiz-result">
+
+        <div>挑戰完成！</div>
+
+        <div class="quiz-score" id="quizFinalScore314"></div>
+
+        <p id="quizFinalText314"></p>
+
+        <div class="quiz-ending">
+
+          14班是個學習環境很好的班，希望未來的你們能持續努力，做一個很好的人，考上自己喜歡的學校，別忘了曾經的朋友，加油！
+
+        </div>
+
+        <button class="extra-btn" id="quizAgain314">再挑戰一次</button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 合成西瓜 -->
+
+  <section class="extra-section" id="watermelon314">
+
+    <div class="extra-heading">
+
+      <small>02 / FRUIT MERGE</small>
+
+      <h2>合成西瓜</h2>
+
+      <p>把相同的水果碰在一起，合成更大的水果！</p>
+
+    </div>
+
+    <div class="extra-card">
+
+      <div class="fruit-game-layout">
+
+        <canvas id="fruitCanvas314" width="400" height="470"></canvas>
+
+        <div class="fruit-side">
+
+          <div>目前分數</div>
+
+          <div class="fruit-score" id="fruitScore314">0</div>
+
+          <div>下一顆水果</div>
+
+          <div class="fruit-next" id="fruitNext314">🍒</div>
+
+          <div class="fruit-help">
+
+            點擊遊戲區域投放水果。<br>
+
+            相同水果碰在一起就會合成。<br><br>
+
+            水果堆太高就會結束遊戲。
+
+          </div>
+
+          <div class="fruit-controls">
+
+            <button class="extra-btn" id="fruitRestart314">重新開始</button>
+
+          </div>
+
+          <p id="fruitStatus314" class="fruit-help"></p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 青春籤 -->
+
+  <section class="extra-section" id="fortune314">
+
+    <div class="extra-heading">
+
+      <small>03 / A LITTLE MESSAGE</small>
+
+      <h2>青春籤</h2>
+
+      <p>今天也給自己一點鼓勵吧。</p>
+
+    </div>
+
+    <div class="extra-card">
+
+      <div class="fortune-paper">
+
+        <div class="fortune-label">YOUR LITTLE LUCKY NOTE</div>
+
+        <div class="fortune-text" id="fortuneText314">
+
+          每一段努力，都會在未來的某一天開花。
+
+        </div>
+
+        <div class="fortune-number" id="fortuneNumber314">青春籤・第 01 籤</div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:22px">
+
+        <button class="extra-btn" id="fortuneDraw314">再抽一張</button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- 字體大小控制 -->
+
+<div id="fontTools314">
+
+  <span>字體</span>
+
+  <button id="fontDown314" aria-label="縮小字體">A−</button>
+
+  <button id="fontReset314" aria-label="重設字體">A</button>
+
+  <button id="fontUp314" aria-label="放大字體">A＋</button>
+
+</div>
+
+<script>
+
+(function(){
+
+  const root = document.getElementById('extra314');
+
+  /* 字體大小 */
+
+  let fontScale = 1;
+
+  function applyFont(){
+
+    root.style.setProperty('--extra-scale',fontScale);
+
+  }
+
+  document.getElementById('fontDown314').onclick = function(){
+
+    fontScale = Math.max(.85,fontScale-.1);
+
+    applyFont();
+
+  };
+
+  document.getElementById('fontUp314').onclick = function(){
+
+    fontScale = Math.min(1.4,fontScale+.1);
+
+    applyFont();
+
+  };
+
+  document.getElementById('fontReset314').onclick = function(){
+
+    fontScale = 1;
+
+    applyFont();
+
+  };
+
+  /* 班級測驗 */
+
+  const questions = [
+
+    {
+
+      q:'我們隔宿露營的領隊叫什麼？',
+
+      a:['小鷗','小黑','小白','小花'],c:0
+
+    },
+
+    {
+
+      q:'承上題：她的上一個名字叫什麼？',
+
+      a:['小白','小黑','小鷗','小灰'],c:1
+
+    },
+
+    {
+
+      q:'我們二年級創意進場辦成什麼？',
+
+      a:['草莓','香蕉','西瓜','鳳梨'],c:1
+
+    },
+
+    {
+
+      q:'吃火鍋那一天的餐費拿來幹嘛了？',
+
+      a:['買飲料','訂五十嵐','買蛋糕','班費'],c:1
+
+    },
+
+    {
+
+      q:'夏乾冬雨猜班上一個人。',
+
+      a:['王冬羽','林夏天','陳冬雨','張乾'],c:0
+
+    },
+
+    {
+
+      q:'畢旅遇到什麼了？',
+
+      a:['地震','颱風','大雪','停電'],c:1
+
+    },
+
+    {
+
+      q:'畢旅領隊叫什麼？',
+
+      a:['小鷗','小白','小黑','小花'],c:2
+
+    },
+
+    {
+
+      q:'《惡魔題》畢旅那天的車牌是什麼？',
+
+      a:['KAA2563','KAA2356','KAB2563','KAA2653'],c:0
+
+    },
+
+    {
+
+      q:'隔宿露營我們拿什麼當趕蒼蠅的？',
+
+      a:['扇子','報紙','吊著寶特瓶','塑膠袋'],c:2
+
+    },
+
+    {
+
+      q:'八十校慶來的藝人，何者「錯誤」？',
+
+      a:['艾薇','胡恂舞','鼓鼓','盧廣仲'],c:3
+
+    },
+
+    {
+
+      q:'手語老師叫什麼名字？',
+
+      a:['顧顧','姑姑','咕咕','古古'],c:0
+
+    },
+
+    {
+
+      q:'一、二年級的家政課被我們稱作？',
+
+      a:['自然課','公民課','音樂課','體育課'],c:1
+
+    },
+
+    {
+
+      q:'三年級的輔導課被我們稱作？',
+
+      a:['英文課','歷史課','公民課','家政課'],c:2
+
+    }
+
+  ];
+
+  let qIndex=0, correct=0, locked=false, wrongList=[];
+
+  const start=document.getElementById('quizStart314');
+
+  const play=document.getElementById('quizPlay314');
+
+  const result=document.getElementById('quizResult314');
+
+  function beginQuiz(){
+
+    qIndex=0;correct=0;locked=false;wrongList=[];
+
+    start.hidden=true;result.hidden=true;play.hidden=false;
+
+    showQuestion();
+
+  }
+
+  function showQuestion(){
+
+    locked=false;
+
+    const item=questions[qIndex];
+
+    document.getElementById('quizCount314').textContent=
+
+      '第 '+(qIndex+1)+' / '+questions.length+' 題';
+
+    document.getElementById('quizScore314').textContent='答對 '+correct+' 題';
+
+    document.getElementById('quizBar314').style.width=
+
+      (qIndex/questions.length*100)+'%';
+
+    document.getElementById('quizQuestion314').textContent=item.q;
+
+    document.getElementById('quizFeedback314').textContent='';
+
+    document.getElementById('quizNext314').hidden=true;
+
+    const box=document.getElementById('quizAnswers314');
+
+    box.innerHTML='';
+
+    item.a.forEach((answer,index)=>{
+
+      const button=document.createElement('button');
+
+      button.className='quiz-answer';
+
+      button.textContent=String.fromCharCode(65+index)+'　'+answer;
+
+      button.onclick=()=>chooseAnswer(index);
+
+      box.appendChild(button);
+
+    });
+
+  }
+
+  function chooseAnswer(index){
+
+    if(locked)return;
+
+    locked=true;
+
+    const item=questions[qIndex];
+
+    const buttons=document.querySelectorAll('#quizAnswers314 button');
+
+    buttons.forEach((button,i)=>{
+
+      button.disabled=true;
+
+      if(i===item.c)button.classList.add('correct');
+
+      if(i===index && index!==item.c)button.classList.add('wrong');
+
+    });
+
+    if(index===item.c){
+
+      correct++;
+
+      document.getElementById('quizFeedback314').textContent='答對了！記憶力不錯！';
+
+    }else{
+
+      wrongList.push({
+
+        question:item.q,
+
+        answer:item.a[item.c]
+
+      });
+
+      document.getElementById('quizFeedback314').textContent=
+
+        '答錯了！正確答案是：'+item.a[item.c];
+
+    }
+
+    document.getElementById('quizScore314').textContent='答對 '+correct+' 題';
+
+    const next=document.getElementById('quizNext314');
+
+    next.hidden=false;
+
+    next.textContent=qIndex===questions.length-1?'查看結果':'下一題';
+
+  }
+
+  function finishQuiz(){
+
+    play.hidden=true;
+
+    result.hidden=false;
+
+    document.getElementById('quizBar314').style.width='100%';
+
+    document.getElementById('quizFinalScore314').textContent=
+
+      correct+' / '+questions.length;
+
+    let message='';
+
+    if(correct===13)message='全對！你根本是 314 活字典！';
+
+    else if(correct>=10)message='非常厲害！這些回憶你都記得。';
+
+    else if(correct>=7)message='不錯喔！看來你真的有參與這些日子。';
+
+    else message='沒關係，重要的是我們曾經一起經歷過。';
+
+    if(wrongList.length){
+
+      message+='\n\n答錯的題目：\n'+wrongList.map((item,i)=>
+
+        (i+1)+'. '+item.question+'\n正確答案：'+item.answer
+
+      ).join('\n');
+
+    }
+
+    document.getElementById('quizFinalText314').textContent=message;
+
+  }
+
+  document.getElementById('quizBegin314').onclick=beginQuiz;
+
+  document.getElementById('quizAgain314').onclick=beginQuiz;
+
+  document.getElementById('quizNext314').onclick=function(){
+
+    qIndex++;
+
+    if(qIndex>=questions.length)finishQuiz();
+
+    else showQuestion();
+
+  };
+
+  /* 青春籤 */
+
+  const fortunes=[
+
+    '你不必每一天都很厲害，但請不要忘記自己一直在努力。',
+
+    '慢慢走也沒關係，只要你沒有放棄自己的方向。',
+
+    '你現在付出的努力，未來會成為自己的底氣。',
+
+    '不要因為別人的速度，就否定自己的步伐。',
+
+    '考試成績不是你的全部，你的價值遠比一張考卷更多。',
+
+    '有些路需要自己走，但你不必因此害怕。',
+
+    '願你有勇氣追求喜歡的生活，也有能力接受不完美的自己。',
+
+    '今天的你，已經比昨天多了一點經驗。',
+
+    '不需要成為別人眼中的第一名，也可以成為自己的驕傲。',
+
+    '希望未來的你，仍然保有現在的好奇心與勇氣。',
+
+    '三年會過去，但一起笑過的日子不會因此失去意義。',
+
+    '請相信，現在還沒看見的可能性，未來都有機會實現。'
+
+  ];
+
+  let lastFortune=-1;
+
+  document.getElementById('fortuneDraw314').onclick=function(){
+
+    let index;
+
+    do{
+
+      index=Math.floor(Math.random()*fortunes.length);
+
+    }while(index===lastFortune);
+
+    lastFortune=index;
+
+    document.getElementById('fortuneText314').textContent=fortunes[index];
+
+    document.getElementById('fortuneNumber314').textContent=
+
+      '青春籤・第 '+String(index+1).padStart(2,'0')+' 籤';
+
+  };
+
+  /* 合成西瓜遊戲 */
+
+  const canvas=document.getElementById('fruitCanvas314');
+
+  const ctx=canvas.getContext('2d');
+
+  const scoreDisplay=document.getElementById('fruitScore314');
+
+  const nextDisplay=document.getElementById('fruitNext314');
+
+  const status=document.getElementById('fruitStatus314');
+
+  const fruits=[
+
+    {emoji:'🍒',r:14,score:1},
+
+    {emoji:'🍓',r:19,score:3},
+
+    {emoji:'🍇',r:24,score:6},
+
+    {emoji:'🍊',r:29,score:10},
+
+    {emoji:'🍎',r:34,score:15},
+
+    {emoji:'🍐',r:39,score:21},
+
+    {emoji:'🍑',r:44,score:28},
+
+    {emoji:'🍍',r:49,score:36},
+
+    {emoji:'🥥',r:55,score:45},
+
+    {emoji:'🍈',r:62,score:60},
+
+    {emoji:'🍉',r:70,score:100}
+
+  ];
+
+  let balls=[],score=0,nextType=0,gameOver=false,lastTime=0;
+
+  const W=400,H=470,FLOOR=H-5;
+
+  function randomType(){return Math.floor(Math.random()*4);}
+
+  function resetFruitGame(){
+
+    balls=[];score=0;gameOver=false;
+
+    nextType=randomType();
+
+    scoreDisplay.textContent='0';
+
+    status.textContent='';
+
+    nextDisplay.textContent=fruits[nextType].emoji;
+
+    lastTime=performance.now();
+
+  }
+
+  function dropFruit(x){
+
+    if(gameOver)return;
+
+    const type=nextType;
+
+    const r=fruits[type].r;
+
+    x=Math.max(r+3,Math.min(W-r-3,x));
+
+    balls.push({
+
+      x:x,y:45,vx:0,vy:0,type:type,
+
+      r:r,settled:false
+
+    });
+
+    nextType=randomType();
+
+    nextDisplay.textContent=fruits[nextType].emoji;
+
+  }
+
+  function merge(a,b){
+
+    if(a.type!==b.type || a.type>=fruits.length-1)return false;
+
+    const x=(a.x+b.x)/2;
+
+    const y=(a.y+b.y)/2;
+
+    const type=a.type+1;
+
+    balls.splice(balls.indexOf(b),1);
+
+    balls.splice(balls.indexOf(a),1);
+
+    balls.push({
+
+      x:x,y:y-3,vx:0,vy:-2,
+
+      type:type,r:fruits[type].r,settled:false
+
+    });
+
+    score+=fruits[type].score;
+
+    scoreDisplay.textContent=score;
+
+    return true;
+
+  }
+
+  function update(dt){
+
+    const step=Math.min(dt/16.67,2);
+
+    balls.forEach(ball=>{
+
+      ball.vy+=.22*step;
+
+      ball.x+=ball.vx*step;
+
+      ball.y+=ball.vy*step;
+
+      ball.vx*=.995;
+
+      if(ball.x<ball.r){
+
+        ball.x=ball.r;ball.vx=Math.abs(ball.vx)*.35;
+
+      }
+
+      if(ball.x>W-ball.r){
+
+        ball.x=W-ball.r;ball.vx=-Math.abs(ball.vx)*.35;
+
+      }
+
+      if(ball.y>FLOOR-ball.r){
+
+        ball.y=FLOOR-ball.r;ball.vy=0;ball.vx*=.85;
+
+      }
+
+    });
+
+    for(let i=0;i<balls.length;i++){
+
+      for(let j=i+1;j<balls.length;j++){
+
+        const a=balls[i],b=balls[j];
+
+        const dx=b.x-a.x,dy=b.y-a.y;
+
+        const distance=Math.hypot(dx,dy)||.001;
+
+        const min=a.r+b.r;
+
+        if(distance<min){
+
+          if(a.type===b.type && a.type<fruits.length-1){
+
+            merge(a,b);
+
+            return;
+
+          }
+
+          const overlap=(min-distance)/2;
+
+          const nx=dx/distance,ny=dy/distance;
+
+          a.x-=nx*overlap;b.x+=nx*overlap;
+
+          a.y-=ny*overlap;b.y+=ny*overlap;
+
+          if(a.y+a.r>FLOOR)a.y=FLOOR-a.r;
+
+          if(b.y+b.r>FLOOR)b.y=FLOOR-b.r;
+
+          if(a.vy>b.vy){a.vy-=.15;b.vy+=.15;}
+
+        }
+
+      }
+
+    }
+
+    if(balls.some(ball=>ball.y<35 && ball.vy===0)){
+
+      gameOver=true;
+
+      status.textContent='遊戲結束！按重新開始再玩一次。';
+
+    }
+
+  }
+
+  function draw(){
+
+    ctx.clearRect(0,0,W,H);
+
+    ctx.fillStyle='#fff0c8';
+
+    ctx.fillRect(0,FLOOR,W,5);
+
+    ctx.strokeStyle='#f0c97d';
+
+    ctx.setLineDash([5,7]);
+
+    ctx.beginPath();ctx.moveTo(0,95);ctx.lineTo(W,95);ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    balls.forEach(ball=>{
+
+      const fruit=fruits[ball.type];
+
+      ctx.save();
+
+      ctx.beginPath();
+
+      ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+
+      ctx.fillStyle='#ffffff';
+
+      ctx.shadowColor='#6d9fb333';
+
+      ctx.shadowBlur=5;
+
+      ctx.fill();
+
+      ctx.shadowBlur=0;
+
+      ctx.font=(ball.r*1.55)+'px serif';
+
+      ctx.textAlign='center';
+
+      ctx.textBaseline='middle';
+
+      ctx.fillText(fruit.emoji,ball.x,ball.y+1);
+
+      ctx.restore();
+
+    });
+
+    if(gameOver){
+
+      ctx.fillStyle='#ffffffdd';
+
+      ctx.fillRect(0,0,W,H);
+
+      ctx.fillStyle='#477b98';
+
+      ctx.textAlign='center';
+
+      ctx.font='bold 25px sans-serif';
+
+      ctx.fillText('GAME OVER',W/2,H/2-5);
+
+      ctx.font='15px sans-serif';
+
+      ctx.fillText('按重新開始再挑戰',W/2,H/2+25);
+
+    }
+
+  }
+
+  function loop(time){
+
+    const dt=time-lastTime;
+
+    lastTime=time;
+
+    if(!gameOver)update(dt);
+
+    draw();
+
+    requestAnimationFrame(loop);
+
+  }
+
+  function canvasX(event){
+
+    const rect=canvas.getBoundingClientRect();
+
+    return (event.clientX-rect.left)/rect.width*W;
+
+  }
+
+  canvas.addEventListener('pointerdown',function(event){
+
+    if(gameOver)return;
+
+    event.preventDefault();
+
+    dropFruit(canvasX(event));
+
+  });
+
+  document.getElementById('fruitRestart314').onclick=resetFruitGame;
+
+  resetFruitGame();
+
+  requestAnimationFrame(loop);
+
+})();
+
+</script>
 </body>
 
 </html>
